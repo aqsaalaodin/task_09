@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intern Application Dashboard</title>
+<link rel="stylesheet" href="task_09.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__inner">
+    <div>
+      <h1>Summer 2027 Internship Applications</h1>
+      <p>Track your applications, finish the next step, and submit a new one.</p>
+    </div>
+    <fieldset class="theme-switch">
+      <legend>Theme</legend>
+      <label><input type="radio" name="theme" id="t-auto" checked>Auto</label>
+      <label><input type="radio" name="theme" id="t-light">Light</label>
+      <label><input type="radio" name="theme" id="t-dark">Dark</label>
+    </fieldset>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Main">
+    <ul>
+      <li><a href="#overview" aria-current="page">Overview</a></li>
+      <li><a href="#applications">Applications</a></li>
+      <li><a href="#steps">Steps</a></li>
+      <li><a href="#apply">Apply</a></li>
+      <li><a href="#guide">Guide</a></li>
+      <li class="nav__alerts"><a href="#applications" class="bell" data-count="3" aria-label="3 new notifications">Alerts</a></li>
+    </ul>
+</nav>
+
+<main class="page">
+
+  <section id="overview" aria-labelledby="h-overview">
+    <h2 id="h-overview">Overview</h2>
+    <div class="grid">
+      <article class="card stat">
+        <h3>Submitted</h3>
+        <p class="stat__value">12</p>
+        <p class="stat__note">3 this week</p>
+        <p class="stat__extra">Your most active week since you started applying.</p>
+      </article>
+      <article class="card stat">
+        <h3>Interviews</h3>
+        <p class="stat__value">4</p>
+        <p class="stat__note">1 scheduled</p>
+        <p class="stat__extra">Next one: Friday at 10:00 with Northwind Labs.</p>
+      </article>
+      <article class="card stat">
+        <h3>Offers</h3>
+        <p class="stat__value">1</p>
+        <p class="stat__note">Reply by Dec 15</p>
+        <p class="stat__extra">Review the offer details before you respond.</p>
+      </article>
+      <article class="card stat">
+        <h3>Profile</h3>
+        <p class="stat__value">80%</p>
+        <p class="stat__note">Add a portfolio link</p>
+        <div class="progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Profile completion">
+          <span style="--value: 80%"></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="applications" aria-labelledby="h-apps">
+    <h2 id="h-apps">Your applications</h2>
+    <div class="card table-wrap">
+      <table>
+        <caption class="visually-hidden">Internship applications and their status</caption>
+        <thead>
+          <tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Applied</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Northwind Labs</th><td>Frontend Intern</td><td>Nov 12</td><td><span class="status status--live">Interview</span></td></tr>
+          <tr><th scope="row">Brightpath Health</th><td>UX Design Intern</td><td>Nov 15</td><td><span class="status status--ok">Offer</span></td></tr>
+          <tr><th scope="row">Kite Logistics</th><td>Web Developer Intern</td><td>Nov 20</td><td><span class="status status--wait">In review</span></td></tr>
+          <tr><th scope="row">Orchard Bank</th><td>Software Intern</td><td>Nov 24</td><td><span class="status status--no">Closed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="h-steps">
+    <h2 id="h-steps">Before you apply</h2>
+    <ol class="steps">
+      <li><strong>Update your résumé</strong> Keep it to one page and list your three best projects.</li>
+      <li><strong>Write a short cover letter</strong> Say why this team, in four sentences or fewer.</li>
+      <li><strong>Prepare a portfolio link</strong> Link to live pages, not screenshots.</li>
+      <li><strong>Submit and follow up</strong> Check back after one week if you have not heard anything.</li>
+    </ol>
+  </section>
+
+  <section id="apply" aria-labelledby="h-apply">
+    <h2 id="h-apply">New application</h2>
+    <form class="card form" action="#" method="post">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+          <option value="">Choose a role</option>
+          <option>Frontend Intern</option>
+          <option>UX Design Intern</option>
+          <option>Software Intern</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="start">Available from</label>
+        <input id="start" name="start" type="date">
+      </div>
+      <fieldset class="field field--wide">
+        <legend>Work mode</legend>
+        <label><input type="radio" name="mode" value="onsite" checked>On-site</label>
+        <label><input type="radio" name="mode" value="remote">Remote</label>
+        <label><input type="radio" name="mode" value="hybrid">Hybrid</label>
+      </fieldset>
+      <div class="field field--wide">
+        <label for="note">Why this role?</label>
+        <textarea id="note" name="note" rows="4"></textarea>
+      </div>
+      <div class="field field--wide">
+        <label><input type="checkbox" name="agree" required>I confirm the details above are correct.</label>
+      </div>
+      <div class="form__actions">
+        <button type="submit">Submit application</button>
+        <button type="reset" class="btn--ghost">Clear form</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="guide" aria-labelledby="h-guide">
+    <h2 id="h-guide">Interview guide</h2>
+    <div class="card columns">
+      <p>Good interviews start before the call. Read the job post twice and write down the skills it names. Pick one project for each skill and be ready to explain what you built and what you would change.</p>
+      <p>During the interview, answer in short stories. Say what the problem was, what you did, and what happened. Interviewers remember specific results more than long lists of tools.</p>
+      <h3>Questions to ask</h3>
+      <p>Ask what a good first month looks like, who you will work with every day, and how the team gives feedback. These show that you care about learning and about the team.</p>
+      <p>Afterwards, send a thank-you note within a day. Mention one thing you discussed and confirm your interest in the role.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer"><p>Intern Application Dashboard · Day 9 · HTML and CSS only</p></footer>
+
+</body>
+</html>
